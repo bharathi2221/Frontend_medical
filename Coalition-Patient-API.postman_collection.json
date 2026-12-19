@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Coalition Patient API",
+    "description": "GET request used by the Jessica Taylor patient dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "coalition", "type": "string" },
+      { "key": "password", "value": "skills-test", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Get Patient Records",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "coalition", "type": "string" },
+            { "key": "password", "value": "skills-test", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "https://fedskillstest.coalitiontechnologies.workers.dev",
+          "protocol": "https",
+          "host": ["fedskillstest", "coalitiontechnologies", "workers", "dev"]
+        },
+        "description": "Returns all patient records. Find Jessica Taylor in the response array."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const records = pm.response.json();",
+              "pm.test(\"Response is a patient array\", function () {",
+              "    pm.expect(records).to.be.an(\"array\");",
+              "});",
+              "",
+              "const jessica = records.find((patient) => patient.name === \"Jessica Taylor\");",
+              "pm.test(\"Jessica Taylor record exists\", function () {",
+              "    pm.expect(jessica).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
