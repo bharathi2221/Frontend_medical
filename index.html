@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="patients-panel">
+      <div class="brand"><span class="brand-mark"><i data-lucide="heart-pulse"></i></span><span>Tech.Care</span></div>
+      <div class="panel-heading"><h2>Patients</h2><button class="icon-button" aria-label="Search patients"><i data-lucide="search"></i></button></div>
+      <nav class="patient-list" id="patient-list" aria-label="Patient list">
+        <button class="patient-row" type="button"><span class="avatar"><i data-lucide="user-round"></i></span><span><strong>Emily Williams</strong><small>Female, 55</small></span><i data-lucide="ellipsis-vertical"></i></button>
+        <button class="patient-row" type="button"><span class="avatar"><i data-lucide="user-round"></i></span><span><strong>Ryan Johnson</strong><small>Male, 45</small></span><i data-lucide="ellipsis-vertical"></i></button>
+        <button class="patient-row active" type="button"><span class="avatar female"></span><span><strong>Jessica Taylor</strong><small>Female, 28</small></span><i data-lucide="ellipsis-vertical"></i></button>
+        <button class="patient-row" type="button"><span class="avatar"><i data-lucide="user-round"></i></span><span><strong>Brandon Mitchell</strong><small>Male, 36</small></span><i data-lucide="ellipsis-vertical"></i></button>
+        <button class="patient-row" type="button"><span class="avatar"><i data-lucide="user-round"></i></span><span><strong>Samantha Johnson</strong><small>Female, 58</small></span><i data-lucide="ellipsis-vertical"></i></button>
+        <button class="patient-row" type="button"><span class="avatar"><i data-lucide="user-round"></i></span><span><strong>Tyler James</strong><small>Male, 43</small></span><i data-lucide="ellipsis-vertical"></i></button>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#"><i data-lucide="layout-grid"></i>Overview</a>
+          <a class="active" href="#"><i data-lucide="users-round"></i>Patients</a>
+          <a href="#"><i data-lucide="calendar-days"></i>Schedule</a>
+          <a href="#"><i data-lucide="message-square"></i>Message</a>
+          <a href="#"><i data-lucide="credit-card"></i>Transactions</a>
+        </nav>
+        <div class="doctor"><span class="doctor-avatar">DR</span><span><strong>Dr. Jose Simmons</strong><small>General Practitioner</small></span><i data-lucide="settings"></i><i data-lucide="ellipsis-vertical"></i></div>
+      </header>
+
+      <div class="dashboard">
+        <section class="content-column">
+          <article class="card diagnosis-card">
+            <div class="card-title-row"><h1>Diagnosis History</h1><button class="period-button" type="button">Last 6 months <i data-lucide="chevron-down"></i></button></div>
+            <div class="chart-wrap">
+              <div class="chart-area"><canvas id="bloodPressureChart"></canvas></div>
+              <aside class="chart-legend">
+                <div class="metric"><span class="metric-dot systolic"></span><small>Systolic</small><strong id="systolic-value">—</strong><span class="status" id="systolic-status">—</span></div>
+                <hr>
+                <div class="metric"><span class="metric-dot diastolic"></span><small>Diastolic</small><strong id="diastolic-value">—</strong><span class="status" id="diastolic-status">—</span></div>
+              </aside>
+            </div>
+          </article>
+
+          <section class="vitals-grid" aria-label="Vital signs">
+            <article class="vital-card respiratory"><span class="vital-icon"><i data-lucide="lungs"></i></span><small>Respiratory Rate</small><strong id="respiratory-value">—</strong><span class="vital-status" id="respiratory-status">—</span></article>
+            <article class="vital-card temperature"><span class="vital-icon"><i data-lucide="thermometer"></i></span><small>Temperature</small><strong id="temperature-value">—</strong><span class="vital-status" id="temperature-status">—</span></article>
+            <article class="vital-card heart"><span class="vital-icon"><i data-lucide="heart-pulse"></i></span><small>Heart Rate</small><strong id="heart-value">—</strong><span class="vital-status" id="heart-status">—</span></article>
+          </section>
+
+          <article class="card diagnostic-card">
+            <h2>Diagnostic List</h2>
+            <div class="table-head"><span>Problem/Diagnosis</span><span>Description</span><span>Status</span></div>
+            <div id="diagnostic-list" class="diagnostic-list"><div class="loading-row">Loading patient records…</div></div>
+          </article>
+        </section>
+
+        <aside class="right-column">
+          <article class="card profile-card">
+            <div class="profile-avatar" id="profile-avatar"><span>JT</span></div>
+            <h2 id="profile-name">Jessica Taylor</h2>
+            <dl class="profile-details">
+              <div><dt><i data-lucide="calendar"></i></dt><dd><small>Date Of Birth</small><strong id="dob">—</strong></dd></div>
+              <div><dt><i data-lucide="venus-and-mars"></i></dt><dd><small>Gender</small><strong id="gender">—</strong></dd></div>
+              <div><dt><i data-lucide="phone"></i></dt><dd><small>Contact Info.</small><strong id="phone">—</strong></dd></div>
+              <div><dt><i data-lucide="phone-call"></i></dt><dd><small>Emergency Contacts</small><strong id="emergency">—</strong></dd></div>
+              <div><dt><i data-lucide="shield-check"></i></dt><dd><small>Insurance Provider</small><strong id="insurance">—</strong></dd></div>
+            </dl>
+            <button class="profile-button" type="button">Show All Information</button>
+          </article>
+
+          <article class="card lab-card">
+            <h2>Lab Results</h2>
+            <div id="lab-list" class="lab-list"><div class="loading-row">Loading…</div></div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+</body>
+</html>
